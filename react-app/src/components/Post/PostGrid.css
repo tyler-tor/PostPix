@@ -6,9 +6,11 @@
   gap: var(--space-1);
   grid-auto-flow: dense;
 }
-.post-grid li { aspect-ratio: 1 / 1; min-width: 0; }
+/* Child combinators: the post dialog renders inside a grid item, so a plain
+   descendant selector would also square every <li> inside the dialog. */
+.post-grid > li { aspect-ratio: 1 / 1; min-width: 0; }
 
 @media (min-width: 40rem) {
   .post-grid { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3); }
-  .post-grid-mosaic li.featured { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .post-grid-mosaic > li.featured { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 }

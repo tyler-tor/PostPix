@@ -38,10 +38,12 @@
 .pd-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4); display: grid; align-content: start; gap: var(--space-4); }
 .pd-caption { line-height: var(--leading-snug); overflow-wrap: anywhere; }
 .pd-note { color: var(--ink-2); font-size: var(--text-sm); }
-.pd-comments { display: grid; gap: var(--space-4); }
-.pd-comment { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-3); align-items: start; }
+.pd-comments { display: grid; gap: var(--space-3); }
+.pd-comment { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: start; }
 .pd-comment p { line-height: var(--leading-snug); overflow-wrap: anywhere; }
 .pd-comment a:hover { text-decoration: none; }
+/* The avatar link holds an inline image; make it a flex box so no text line-height or descender gap is added under the avatar. */
+.pd-comment > a:first-child { display: flex; }
 
 .pd-foot { border-top: 1px solid var(--line); padding: var(--space-2) var(--space-4) var(--space-4); display: grid; gap: var(--space-2); }
 .pd-actions { display: flex; align-items: center; gap: var(--space-1); margin-left: calc(var(--space-2) * -1); }
