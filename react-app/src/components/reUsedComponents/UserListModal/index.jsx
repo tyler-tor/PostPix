@@ -44,7 +44,7 @@ const UserListModal = ({ url, dataKey, title = "People", children, className }) 
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={className || "text-btn"} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <button type="button" className={className ? `text-btn ${className}` : "text-btn"} aria-haspopup="dialog" onClick={() => setOpen(true)}>
         {children}
       </button>
       {open && (

@@ -7,8 +7,20 @@
     <title>PostPix</title>
     <meta name="description" content="PostPix is a photo-sharing portfolio demo app. Share photos, follow people, like and comment." />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F3F6F5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B1413" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F3F6F5" />
+    <script>
+      // Choose light or dark before the page is drawn, so dark mode never
+      // flashes white. "postpix.theme" is saved by the theme switch
+      // (context/Theme.jsx); without it, follow the OS setting.
+      (function () {
+        var choice = 'system';
+        try { choice = localStorage.getItem('postpix.theme') || 'system'; } catch (e) {}
+        var dark = choice === 'dark' ||
+          (choice !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0B1413' : '#F3F6F5');
+      })();
+    </script>
 
     <!-- Link previews (Slack, iMessage, LinkedIn...). No og:image yet: it needs an absolute URL, which depends on the final domain (P36). -->
     <meta property="og:type" content="website" />

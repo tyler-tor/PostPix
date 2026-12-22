@@ -4,8 +4,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { FiUser, FiLogOut } from "react-icons/fi";
 import { logout } from "../../store/session";
 import Avatar from "../ui/Avatar";
+import ThemeSwitch from "../ui/ThemeSwitch";
 
-// Your picture in the nav bar; opens a small menu (Profile, Log out).
+// Your picture in the nav bar; opens a small menu (Profile, theme, Log out).
 // Closes on Escape, on a click elsewhere, or when you pick something.
 const AccountMenu = () => {
   const dispatch = useDispatch();
@@ -53,6 +54,9 @@ const AccountMenu = () => {
             <Link to={`/${user.id}`} onClick={() => setOpen(false)}>
               <FiUser aria-hidden="true" /> Profile
             </Link>
+          </li>
+          <li className="account-menu-theme">
+            <ThemeSwitch />
           </li>
           <li>
             <button type="button" onClick={() => dispatch(logout())}>

@@ -3,6 +3,7 @@ import LoginForm from "./LoginForm";
 import SignUpFormModal from "./SignUpModal";
 import Wordmark from "../Brand/Wordmark";
 import Mosaic from "../Brand/Mosaic";
+import ThemeSwitch from "../ui/ThemeSwitch";
 import "./LoginPage.css";
 
 // Logged-out home. Two halves on a wide screen: a deep-teal brand panel with a
@@ -28,6 +29,9 @@ const LoginPage = () => (
           PostPix is a portfolio demo project. It is not affiliated with any other social network.
           Please don't reuse a real password here.
         </p>
+        <div className="auth-theme">
+          <ThemeSwitch />
+        </div>
       </div>
     </section>
   </div>

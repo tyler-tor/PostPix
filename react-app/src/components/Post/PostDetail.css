@@ -69,8 +69,6 @@
 .like-btn.is-liked svg { fill: currentColor; }
 .like-btn:active svg { transform: scale(0.85); }
 
-.icon-btn-sm { width: 2rem; height: 2rem; }
-.icon-btn-sm svg { width: 1.25rem; height: 1.25rem; }
 
 @media (min-width: 48rem) {
   .pd { grid-template-rows: none; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); }

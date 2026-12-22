@@ -12,5 +12,3 @@
 .user-list-name { font-size: var(--text-sm); color: var(--ink-2); }
 .user-list-note { color: var(--ink-2); padding: var(--space-3) 0; }
 
-.text-btn { padding: 0; border: 0; background: none; color: inherit; text-align: left; }
-.text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }

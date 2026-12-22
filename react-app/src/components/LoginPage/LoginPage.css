@@ -89,3 +89,5 @@
 @media (min-width: 30rem) {
   .signup-grid.two { grid-template-columns: 1fr 1fr; }
 }
+
+.auth-theme { margin-top: var(--space-5); }
