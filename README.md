@@ -1,6 +1,10 @@
 # PostPix
 
-Welcome to our Instagram Clone Group Project. This is a web app that allows you to socialize with other users through posts and comments.
+An Instagram-style app: share photos, follow people, like and comment.
+
+PostPix started as a group project with Theo Fandrich and Alan Deleon. I've since rebuilt and modernized it on my own (new frontend, API, tests and seed data) and deployed it on AWS at [postpix.tylertorrero.dev](https://postpix.tylertorrero.dev).
+
+Built by Tyler Torrero: [GitHub](https://github.com/tyler-tor) · [LinkedIn](https://www.linkedin.com/in/derek-torrero-02823018a/)
 
 ## Table Content
 - Technologies Used

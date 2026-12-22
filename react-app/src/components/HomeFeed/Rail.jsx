@@ -6,9 +6,7 @@ import { loadSuggestions, setFollow } from "../../store/users";
 import Avatar from "../ui/Avatar";
 
 const TEAM = [
-  { name: "Derek Torrero", linkedin: "https://www.linkedin.com/in/derek-torrero-02823018a/", github: "https://github.com/tyler-tor" },
-  { name: "Theo Fandrich", linkedin: "https://www.linkedin.com/in/theofandrich/", github: "https://github.com/theoman42" },
-  { name: "Alan Deleon", linkedin: "https://www.linkedin.com/in/alan-de-leon-b54621212/", github: "https://github.com/AlanDeleon88" },
+  { name: "Tyler Torrero", linkedin: "https://www.linkedin.com/in/derek-torrero-02823018a/", github: "https://github.com/tyler-tor" },
 ];
 
 const Suggestion = ({ id }) => {
@@ -78,10 +76,10 @@ const Rail = () => {
           {TEAM.map((person) => (
             <li key={person.name}>
               <span>{person.name}</span>
-              <a href={person.github} aria-label={`${person.name} on GitHub`}>
+              <a href={person.github} target="_blank" rel="noreferrer" aria-label={`${person.name} on GitHub (opens in a new tab)`}>
                 <FiGithub aria-hidden="true" />
               </a>
-              <a href={person.linkedin} aria-label={`${person.name} on LinkedIn`}>
+              <a href={person.linkedin} target="_blank" rel="noreferrer" aria-label={`${person.name} on LinkedIn (opens in a new tab)`}>
                 <FiLinkedin aria-hidden="true" />
               </a>
             </li>
