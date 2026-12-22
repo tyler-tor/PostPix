@@ -27,6 +27,10 @@ Welcome to our Instagram Clone Group Project. This is a web app that allows you 
          - source .venv/bin/activate
          - flask db upgrade
          - flask seed all
+      2. The demo feed's illustrations and profile pictures live in the media bucket, so locally
+         only its photos show. To see everything, add
+         `MEDIA_BASE_URL=https://postpix.tylertorrero.dev/media` to `.env` before seeding.
+         Photo credits: [PHOTO_CREDITS.md](PHOTO_CREDITS.md).
    5. Run `flask run` in your root folder to start the backend on http://localhost:8000
       (the port comes from `.flaskenv`)
    6. cd into your react-app folder and run npm install to install dependencies and run npm start to run the frontend

@@ -9,9 +9,10 @@ CloudFront under MEDIA_BASE_URL (e.g. https://postpix.tylertorrero.dev/media):
 
 URL = MEDIA_BASE_URL + "/" + key.
 
-Without MEDIA_BASE_URL (local development) seed images fall back to the
-original hot-linked URLs in the manifest ("source"), so the demo data still
-shows pictures with no AWS set up at all.
+Without MEDIA_BASE_URL (local development) seed photos fall back to their
+public Wikimedia Commons copies in the manifest ("source"). The drawings and
+avatars are only in the bucket: to see them locally, set MEDIA_BASE_URL to
+the live site's /media (it is public through CloudFront).
 """
 import json
 import os
@@ -43,18 +44,32 @@ def media_url(key):
     return f'{base}/{key.lstrip("/")}' if base else None
 
 
-def _manifest_url(entry):
-    return media_url(entry['key']) or entry['source']
+def _manifest_url(entry, key='key', source='source'):
+    """MEDIA_BASE_URL/<key>; without MEDIA_BASE_URL the entry's public source
+    (photos only), or else the relative /media/<key> (shown only where the
+    site serves /media, so set MEDIA_BASE_URL to see the artwork locally)."""
+    return media_url(entry[key]) or entry.get(source) or f'/media/{entry[key]}'
 
 
 def seed_avatar_url(number):
-    """Profile picture of seed user #number (see seeds/users.py)."""
+    """Profile picture of seed user #number (see seeds/seed_data.py)."""
     return _manifest_url(load_manifest()['avatars'][str(number)])
 
 
 def seed_post_url(number):
-    """Image of seed post number `number` (see seeds/posts.py)."""
+    """Image of seed post number `number` (see seeds/seed_data.py)."""
     return _manifest_url(load_manifest()['posts'][str(number)])
+
+
+def seed_post_image(number):
+    """Everything a seed Post needs about its image: url, thumb_url, width, height."""
+    entry = load_manifest()['posts'][str(number)]
+    return {
+        'url': _manifest_url(entry),
+        'thumb_url': _manifest_url(entry, 'thumb_key', 'thumb_source'),
+        'width': entry['width'],
+        'height': entry['height'],
+    }
 
 
 def default_avatar_url():

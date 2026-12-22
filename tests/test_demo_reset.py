@@ -77,7 +77,7 @@ def post_of(email, caption=None):
 
 def mess_up_as_visitors():
     """What visitors do with the demo login, plus activity by other users."""
-    demo, marnie, bobbie = user(DEMO_EMAIL), user('marnie@aa.io'), user('bobbie@aa.io')
+    demo, marnie, bobbie = user(DEMO_EMAIL), user('maya@example.com'), user('jonah@example.com')
     demo_posts = db.session.scalars(select(Post).where(Post.user_id == demo.id).order_by(Post.id)).all()
     db.session.delete(demo_posts[0])                    # demo deletes a seed post
     demo_posts[1].caption = 'hacked caption'            # ... edits another
@@ -85,7 +85,7 @@ def mess_up_as_visitors():
     db.session.add(new)
     db.session.flush()
     db.session.add(Comment(user_id=marnie.id, post_id=new.id, body='nice!'))
-    db.session.add(Comment(user_id=demo.id, post_id=post_of('bobbie@aa.io').id, body='spam'))
+    db.session.add(Comment(user_id=demo.id, post_id=post_of('jonah@example.com').id, body='spam'))
     # demo removes one of their seed comments on someone else's post
     theirs = db.session.scalars(select(Comment).join(Post, Comment.post_id == Post.id).where(
         Comment.user_id == demo.id, Post.user_id != demo.id)).first()
@@ -95,13 +95,13 @@ def mess_up_as_visitors():
     seeded_like = db.session.scalars(select(PostLike).where(PostLike.user_id == demo.id)).first()
     if seeded_like:
         db.session.delete(seeded_like)
-    target = post_of('taytay@aa.io') or post_of('janedoe@aa.io')
+    target = post_of('felix@example.com')
     db.session.add(PostLike(user_id=demo.id, post_id=target.id))
     # follows: demo unfollows everyone, follows a new user, marnie unfollows demo
     db.session.execute(delete(follows).where(follows.c.follower_id == demo.id))
     db.session.execute(delete(follows).where(follows.c.follower_id == marnie.id,
                                              follows.c.followed_id == demo.id))
-    db.session.execute(insert(follows).values(follower_id=demo.id, followed_id=user('healz@aa.io').id))
+    db.session.execute(insert(follows).values(follower_id=demo.id, followed_id=user('ezra@example.com').id))
     # Activity that has nothing to do with the demo user must survive.
     real = User(username='realperson', email='real@example.com', password='pw',
                 first_name='Real', last_name='Person')
@@ -244,7 +244,7 @@ def test_demo_uploads_are_tagged_for_expiry(seeded, client, monkeypatch):
         assert tags == [{'Key': 'postpix-demo', 'Value': 'true'}]
         # Other users' uploads are not tagged.
         client.post('/api/auth/logout')
-        client.post('/api/auth/login', json={'email': 'marnie@aa.io', 'password': 'password'})
+        client.post('/api/auth/login', json={'email': 'maya@example.com', 'password': 'password'})
         body = client.post('/api/img/upload', data={'image': (image(), 'b.png')},
                            content_type='multipart/form-data').get_json()
         key = body['url'].removeprefix('https://m.example/media/')

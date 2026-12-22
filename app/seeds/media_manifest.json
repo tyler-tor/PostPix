@@ -1,277 +1,656 @@
 {
-  "_about": [
-    "Seed images for PostPix (P37). Maps each seed user's avatar and each seed post's image to an S3 key under seed/.",
-    "With MEDIA_BASE_URL set, the app uses MEDIA_BASE_URL + '/' + key; without it (local development) it uses 'source', the original hot-linked URL.",
-    "The infra repo builds the media pack from this file: download every 'source', upload it to the uploads bucket at 'key' with the right Content-Type.",
-    "Seed numbers match the #N comments in users.py and postN variables in posts.py. Keys never change once uploaded (CDN caches them for a year)."
-  ],
-  "version": 1,
+  "_about": "Seed images for PostPix. Each key is an object in the media bucket, served at MEDIA_BASE_URL/<key> (Lab 6, Seed media). Photos: CC0 from Wikimedia Commons (originally Unsplash), credited in PHOTO_CREDITS.md; 'source' is the Wikimedia copy used locally when MEDIA_BASE_URL is not set. Drawings and avatars: original artwork made with code, no source (set MEDIA_BASE_URL to see them locally).",
+  "version": 2,
   "default_avatar": {
-    "key": "seed/avatars/default.jpg",
-    "source": "https://t3.ftcdn.net/jpg/00/64/67/52/240_F_64675209_7ve2XQANuzuHjMZXP3aIYIpsDKEbF5dD.jpg"
+    "key": "seed/avatars/default.jpg"
   },
   "avatars": {
     "1": {
-      "key": "seed/avatars/user-01.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/1.jpg"
+      "key": "seed/avatars/user-01.jpg"
     },
     "2": {
-      "key": "seed/avatars/user-02.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/10.jpg"
+      "key": "seed/avatars/user-02.jpg"
     },
     "3": {
-      "key": "seed/avatars/user-03.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/11.jpg"
+      "key": "seed/avatars/user-03.jpg"
     },
     "4": {
-      "key": "seed/avatars/user-04.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/12.jpg"
+      "key": "seed/avatars/user-04.jpg"
     },
     "5": {
-      "key": "seed/avatars/user-05.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/13.jpg"
+      "key": "seed/avatars/user-05.jpg"
     },
     "6": {
-      "key": "seed/avatars/user-06.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/14.jpg"
+      "key": "seed/avatars/user-06.jpg"
     },
     "7": {
-      "key": "seed/avatars/user-07.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/15.jpg"
+      "key": "seed/avatars/user-07.jpg"
     },
     "8": {
-      "key": "seed/avatars/user-08.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/2.jpg"
+      "key": "seed/avatars/user-08.jpg"
     },
     "9": {
-      "key": "seed/avatars/user-09.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/3.jpg"
+      "key": "seed/avatars/user-09.jpg"
     },
     "10": {
-      "key": "seed/avatars/user-10.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/4.jpg"
+      "key": "seed/avatars/user-10.jpg"
     },
     "11": {
-      "key": "seed/avatars/user-11.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/5.jpg"
+      "key": "seed/avatars/user-11.jpg"
     },
     "12": {
-      "key": "seed/avatars/user-12.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/6.jpg"
+      "key": "seed/avatars/user-12.jpg"
     },
     "13": {
-      "key": "seed/avatars/user-13.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/7.jpg"
+      "key": "seed/avatars/user-13.jpg"
     },
     "14": {
-      "key": "seed/avatars/user-14.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/8.jpg"
+      "key": "seed/avatars/user-14.jpg"
     },
     "15": {
-      "key": "seed/avatars/user-15.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+Photos/9.jpg"
+      "key": "seed/avatars/user-15.jpg"
     }
   },
   "posts": {
     "1": {
       "key": "seed/posts/post-01.jpg",
-      "source": "https://static.vecteezy.com/system/resources/previews/000/566/369/original/mini-camera-flat-isolated-vector-icon-illustration.jpg"
+      "thumb_key": "seed/posts/thumbs/post-01.jpg",
+      "kind": "drawing",
+      "art": "scene-01",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "2": {
       "key": "seed/posts/post-02.jpg",
-      "source": "https://static.vecteezy.com/system/resources/previews/000/566/369/original/mini-camera-flat-isolated-vector-icon-illustration.jpg"
+      "thumb_key": "seed/posts/thumbs/post-02.jpg",
+      "kind": "photo",
+      "photo": 1,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/A_girl_walking_across_a_bridge_%28Unsplash%29.jpg/1280px-A_girl_walking_across_a_bridge_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/A_girl_walking_across_a_bridge_%28Unsplash%29.jpg/500px-A_girl_walking_across_a_bridge_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_girl_walking_across_a_bridge_(Unsplash).jpg",
+      "author": "Glen Jackson",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/MDupks3qrVo"
     },
     "3": {
       "key": "seed/posts/post-03.jpg",
-      "source": "https://static.vecteezy.com/system/resources/previews/000/566/369/original/mini-camera-flat-isolated-vector-icon-illustration.jpg"
+      "thumb_key": "seed/posts/thumbs/post-03.jpg",
+      "kind": "photo",
+      "photo": 8,
+      "width": 1280,
+      "height": 1252,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/12_Apostles_Carpark%2C_Princetown%2C_Australia_%28Unsplash%29.jpg/1280px-12_Apostles_Carpark%2C_Princetown%2C_Australia_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/12_Apostles_Carpark%2C_Princetown%2C_Australia_%28Unsplash%29.jpg/500px-12_Apostles_Carpark%2C_Princetown%2C_Australia_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:12_Apostles_Carpark,_Princetown,_Australia_(Unsplash).jpg",
+      "author": "Stas Kulesh",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/K7SpoL5UOdM"
     },
     "4": {
-      "key": "seed/posts/post-04.png",
-      "source": "https://i.imgur.com/0VVm4o2.png"
+      "key": "seed/posts/post-04.jpg",
+      "thumb_key": "seed/posts/thumbs/post-04.jpg",
+      "kind": "photo",
+      "photo": 10,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/4th_of_July_Maine_sunset_%28Unsplash%29.jpg/1280px-4th_of_July_Maine_sunset_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/4th_of_July_Maine_sunset_%28Unsplash%29.jpg/500px-4th_of_July_Maine_sunset_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:4th_of_July_Maine_sunset_(Unsplash).jpg",
+      "author": "Justin Bisson Beck",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/YwFHhIgG77M"
     },
     "5": {
-      "key": "seed/posts/post-05.png",
-      "source": "https://i.imgur.com/qqeJBOv.png"
+      "key": "seed/posts/post-05.jpg",
+      "thumb_key": "seed/posts/thumbs/post-05.jpg",
+      "kind": "drawing",
+      "art": "scene-03",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "6": {
-      "key": "seed/posts/post-06.png",
-      "source": "https://i.imgur.com/kOeJwgB.png"
+      "key": "seed/posts/post-06.jpg",
+      "thumb_key": "seed/posts/thumbs/post-06.jpg",
+      "kind": "photo",
+      "photo": 4,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/A_cabin_among_the_snowy_forest_%28Unsplash%29.jpg/1280px-A_cabin_among_the_snowy_forest_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/A_cabin_among_the_snowy_forest_%28Unsplash%29.jpg/500px-A_cabin_among_the_snowy_forest_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_cabin_among_the_snowy_forest_(Unsplash).jpg",
+      "author": "Gérôme Bruneau",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/mQlSLxYeHj0"
     },
     "7": {
-      "key": "seed/posts/post-07.png",
-      "source": "https://i.imgur.com/61Axij2.png"
+      "key": "seed/posts/post-07.jpg",
+      "thumb_key": "seed/posts/thumbs/post-07.jpg",
+      "kind": "photo",
+      "photo": 18,
+      "width": 1280,
+      "height": 854,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/A_Fresh_Healthy_Snack_%28Unsplash%29.jpg/1280px-A_Fresh_Healthy_Snack_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/A_Fresh_Healthy_Snack_%28Unsplash%29.jpg/500px-A_Fresh_Healthy_Snack_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Fresh_Healthy_Snack_(Unsplash).jpg",
+      "author": "Jez Timms",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/CvBZ3Css97c"
     },
     "8": {
-      "key": "seed/posts/post-08.png",
-      "source": "https://i.imgur.com/DUdZ9nr.png"
+      "key": "seed/posts/post-08.jpg",
+      "thumb_key": "seed/posts/thumbs/post-08.jpg",
+      "kind": "photo",
+      "photo": 9,
+      "width": 1280,
+      "height": 854,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/16825_Co_Rd_162%2C_Nathrop%2C_United_States_%28Unsplash%29.jpg/1280px-16825_Co_Rd_162%2C_Nathrop%2C_United_States_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/16825_Co_Rd_162%2C_Nathrop%2C_United_States_%28Unsplash%29.jpg/500px-16825_Co_Rd_162%2C_Nathrop%2C_United_States_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:16825_Co_Rd_162,_Nathrop,_United_States_(Unsplash).jpg",
+      "author": "David Schertz",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/-ZeXwVo0eyY"
     },
     "9": {
-      "key": "seed/posts/post-09.png",
-      "source": "https://i.imgur.com/eqfLgpl.png"
+      "key": "seed/posts/post-09.jpg",
+      "thumb_key": "seed/posts/thumbs/post-09.jpg",
+      "kind": "drawing",
+      "art": "scene-04",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "10": {
-      "key": "seed/posts/post-10.png",
-      "source": "https://i.imgur.com/NJ5WZLO.png"
+      "key": "seed/posts/post-10.jpg",
+      "thumb_key": "seed/posts/thumbs/post-10.jpg",
+      "kind": "photo",
+      "photo": 5,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/A_flowing_winter_stream_%28Unsplash%29.jpg/1280px-A_flowing_winter_stream_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/A_flowing_winter_stream_%28Unsplash%29.jpg/500px-A_flowing_winter_stream_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_flowing_winter_stream_(Unsplash).jpg",
+      "author": "Jesse Orrico",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/YluWZAa0w9w"
     },
     "11": {
-      "key": "seed/posts/post-11.png",
-      "source": "https://i.imgur.com/BqIOtQi.png"
+      "key": "seed/posts/post-11.jpg",
+      "thumb_key": "seed/posts/thumbs/post-11.jpg",
+      "kind": "photo",
+      "photo": 21,
+      "width": 1280,
+      "height": 855,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/A_Day_In_London_%28Unsplash%29.jpg/1280px-A_Day_In_London_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/A_Day_In_London_%28Unsplash%29.jpg/500px-A_Day_In_London_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Day_In_London_(Unsplash).jpg",
+      "author": "Fano Miasta",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/Nww_-_Ol8HY"
     },
     "12": {
-      "key": "seed/posts/post-12.png",
-      "source": "https://i.imgur.com/dcuhwrc.png"
+      "key": "seed/posts/post-12.jpg",
+      "thumb_key": "seed/posts/thumbs/post-12.jpg",
+      "kind": "photo",
+      "photo": 3,
+      "width": 1280,
+      "height": 809,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/A_father_and_son_on_a_ride_%28Unsplash%29.jpg/1280px-A_father_and_son_on_a_ride_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/A_father_and_son_on_a_ride_%28Unsplash%29.jpg/500px-A_father_and_son_on_a_ride_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_father_and_son_on_a_ride_(Unsplash).jpg",
+      "author": "Clem Onojeghuo",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/H32ky04vW4s"
     },
     "13": {
-      "key": "seed/posts/post-13.png",
-      "source": "https://i.imgur.com/CCyyIE4.png"
+      "key": "seed/posts/post-13.jpg",
+      "thumb_key": "seed/posts/thumbs/post-13.jpg",
+      "kind": "drawing",
+      "art": "scene-05",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "14": {
-      "key": "seed/posts/post-14.png",
-      "source": "https://i.imgur.com/BqIOtQi.png"
+      "key": "seed/posts/post-14.jpg",
+      "thumb_key": "seed/posts/thumbs/post-14.jpg",
+      "kind": "photo",
+      "photo": 12,
+      "width": 1280,
+      "height": 859,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/A_herd_of_sheep_in_Montepulciano%2C_Tuscany_Italy_%28Unsplash%29.jpg/1280px-A_herd_of_sheep_in_Montepulciano%2C_Tuscany_Italy_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/A_herd_of_sheep_in_Montepulciano%2C_Tuscany_Italy_%28Unsplash%29.jpg/500px-A_herd_of_sheep_in_Montepulciano%2C_Tuscany_Italy_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_herd_of_sheep_in_Montepulciano,_Tuscany_Italy_(Unsplash).jpg",
+      "author": "Peppe Ragusa",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/2fFVsZjGZCg"
     },
     "15": {
-      "key": "seed/posts/post-15.png",
-      "source": "https://i.imgur.com/fXuogz8.png"
+      "key": "seed/posts/post-15.jpg",
+      "thumb_key": "seed/posts/thumbs/post-15.jpg",
+      "kind": "photo",
+      "photo": 16,
+      "width": 1280,
+      "height": 852,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/2_Arctic_Foxes%2C_in_blue_and_white_morphs%2C_central_Iceland_%28Unsplash%29.jpg/1280px-2_Arctic_Foxes%2C_in_blue_and_white_morphs%2C_central_Iceland_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/2_Arctic_Foxes%2C_in_blue_and_white_morphs%2C_central_Iceland_%28Unsplash%29.jpg/500px-2_Arctic_Foxes%2C_in_blue_and_white_morphs%2C_central_Iceland_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:2_Arctic_Foxes,_in_blue_and_white_morphs,_central_Iceland_(Unsplash).jpg",
+      "author": "Jonatan Pie",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/HYvNmMUPHjk"
     },
     "16": {
-      "key": "seed/posts/post-16.png",
-      "source": "https://i.imgur.com/L2ijf4I.png"
+      "key": "seed/posts/post-16.jpg",
+      "thumb_key": "seed/posts/thumbs/post-16.jpg",
+      "kind": "photo",
+      "photo": 30,
+      "width": 1280,
+      "height": 960,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/A_forest_of_pine_trees_%28Unsplash%29.jpg/1280px-A_forest_of_pine_trees_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/A_forest_of_pine_trees_%28Unsplash%29.jpg/500px-A_forest_of_pine_trees_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_forest_of_pine_trees_(Unsplash).jpg",
+      "author": "Matt Thomason",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/I-VGG0HJ6c4"
     },
     "17": {
-      "key": "seed/posts/post-17.png",
-      "source": "https://i.imgur.com/G4kimLI.png"
+      "key": "seed/posts/post-17.jpg",
+      "thumb_key": "seed/posts/thumbs/post-17.jpg",
+      "kind": "drawing",
+      "art": "scene-06",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "18": {
-      "key": "seed/posts/post-18.png",
-      "source": "https://i.imgur.com/bZjtfjO.png"
+      "key": "seed/posts/post-18.jpg",
+      "thumb_key": "seed/posts/thumbs/post-18.jpg",
+      "kind": "photo",
+      "photo": 22,
+      "width": 1280,
+      "height": 854,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/A_day_in_Prague_%28Unsplash%29.jpg/1280px-A_day_in_Prague_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/A_day_in_Prague_%28Unsplash%29.jpg/500px-A_day_in_Prague_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_day_in_Prague_(Unsplash).jpg",
+      "author": "Roman Kraft",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/h2Z5jVJHwPI"
     },
     "19": {
-      "key": "seed/posts/post-19.png",
-      "source": "https://i.imgur.com/24YbNDO.png"
+      "key": "seed/posts/post-19.jpg",
+      "thumb_key": "seed/posts/thumbs/post-19.jpg",
+      "kind": "photo",
+      "photo": 14,
+      "width": 1280,
+      "height": 720,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/A_city_fisherman_in_the_ocean_%28Unsplash%29.jpg/1280px-A_city_fisherman_in_the_ocean_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/A_city_fisherman_in_the_ocean_%28Unsplash%29.jpg/500px-A_city_fisherman_in_the_ocean_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_city_fisherman_in_the_ocean_(Unsplash).jpg",
+      "author": "Cesar Cede'",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/ZuYtbZjcYzU"
     },
     "20": {
-      "key": "seed/posts/post-20.png",
-      "source": "https://i.imgur.com/OGSp4d2.png"
+      "key": "seed/posts/post-20.jpg",
+      "thumb_key": "seed/posts/thumbs/post-20.jpg",
+      "kind": "drawing",
+      "art": "scene-07",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "21": {
-      "key": "seed/posts/post-21.png",
-      "source": "https://i.imgur.com/xqDJkhv.png"
+      "key": "seed/posts/post-21.jpg",
+      "thumb_key": "seed/posts/thumbs/post-21.jpg",
+      "kind": "photo",
+      "photo": 6,
+      "width": 1280,
+      "height": 944,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/A_cold_weekend_in_the_mountains_%28Unsplash%29.jpg/1280px-A_cold_weekend_in_the_mountains_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/A_cold_weekend_in_the_mountains_%28Unsplash%29.jpg/500px-A_cold_weekend_in_the_mountains_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_cold_weekend_in_the_mountains_(Unsplash).jpg",
+      "author": "Tobias Tullius",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/vM0inLp9sr8"
     },
     "22": {
       "key": "seed/posts/post-22.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/1.jpg"
+      "thumb_key": "seed/posts/thumbs/post-22.jpg",
+      "kind": "photo",
+      "photo": 11,
+      "width": 1280,
+      "height": 848,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/A_foggy_day_%28Unsplash%29.jpg/1280px-A_foggy_day_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/A_foggy_day_%28Unsplash%29.jpg/500px-A_foggy_day_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_foggy_day_(Unsplash).jpg",
+      "author": "Jesse Orrico",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/uEpPCwZKbDc"
     },
     "23": {
       "key": "seed/posts/post-23.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/10.jpg"
+      "thumb_key": "seed/posts/thumbs/post-23.jpg",
+      "kind": "drawing",
+      "art": "scene-08",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "24": {
       "key": "seed/posts/post-24.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/11.jpg"
+      "thumb_key": "seed/posts/thumbs/post-24.jpg",
+      "kind": "photo",
+      "photo": 2,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/A_black_forest_walk_%28Unsplash%29.jpg/1280px-A_black_forest_walk_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/A_black_forest_walk_%28Unsplash%29.jpg/500px-A_black_forest_walk_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_black_forest_walk_(Unsplash).jpg",
+      "author": "Nicolas Picard",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/-sBCDFctfQs"
     },
     "25": {
       "key": "seed/posts/post-25.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/12.jpg"
+      "thumb_key": "seed/posts/thumbs/post-25.jpg",
+      "kind": "drawing",
+      "art": "scene-09",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "26": {
       "key": "seed/posts/post-26.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/13.jpg"
+      "thumb_key": "seed/posts/thumbs/post-26.jpg",
+      "kind": "photo",
+      "photo": 13,
+      "width": 1280,
+      "height": 1920,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/A_boy_standing_in_a_field_of_yellow_flowers._%28Unsplash%29.jpg/1280px-A_boy_standing_in_a_field_of_yellow_flowers._%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/A_boy_standing_in_a_field_of_yellow_flowers._%28Unsplash%29.jpg/500px-A_boy_standing_in_a_field_of_yellow_flowers._%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_boy_standing_in_a_field_of_yellow_flowers._(Unsplash).jpg",
+      "author": "Rachael Crowe",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/jK8JZGgBtHM"
     },
     "27": {
       "key": "seed/posts/post-27.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/14.jpg"
+      "thumb_key": "seed/posts/thumbs/post-27.jpg",
+      "kind": "photo",
+      "photo": 26,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/%27Friendship_alleys%27_in_Yazd%2C_Iran._%28Unsplash%29.jpg/1280px-%27Friendship_alleys%27_in_Yazd%2C_Iran._%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/%27Friendship_alleys%27_in_Yazd%2C_Iran._%28Unsplash%29.jpg/500px-%27Friendship_alleys%27_in_Yazd%2C_Iran._%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:'Friendship_alleys'_in_Yazd,_Iran._(Unsplash).jpg",
+      "author": "Sander van Dijk",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/r8BvOhhp1oU"
     },
     "28": {
       "key": "seed/posts/post-28.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/15.jpg"
+      "thumb_key": "seed/posts/thumbs/post-28.jpg",
+      "kind": "drawing",
+      "art": "scene-10",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "29": {
       "key": "seed/posts/post-29.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/16.jpg"
+      "thumb_key": "seed/posts/thumbs/post-29.jpg",
+      "kind": "photo",
+      "photo": 17,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/A_group_of_deers_%28Unsplash%29.jpg/1280px-A_group_of_deers_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/A_group_of_deers_%28Unsplash%29.jpg/500px-A_group_of_deers_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_group_of_deers_(Unsplash).jpg",
+      "author": "Misael Moreno",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/-CHF7ZBgm7g"
     },
     "30": {
       "key": "seed/posts/post-30.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/17.jpg"
+      "thumb_key": "seed/posts/thumbs/post-30.jpg",
+      "kind": "photo",
+      "photo": 7,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/A_chairlift_in_the_valley_%28Unsplash%29.jpg/1280px-A_chairlift_in_the_valley_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/A_chairlift_in_the_valley_%28Unsplash%29.jpg/500px-A_chairlift_in_the_valley_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_chairlift_in_the_valley_(Unsplash).jpg",
+      "author": "Gabriel Santiago",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/iBKQ9JVqrJw"
     },
     "31": {
       "key": "seed/posts/post-31.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/18.jpg"
+      "thumb_key": "seed/posts/thumbs/post-31.jpg",
+      "kind": "drawing",
+      "art": "scene-11",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "32": {
       "key": "seed/posts/post-32.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/19.jpg"
+      "thumb_key": "seed/posts/thumbs/post-32.jpg",
+      "kind": "photo",
+      "photo": 29,
+      "width": 1280,
+      "height": 809,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/A_Firework_Bouquet_%28Unsplash%29.jpg/1280px-A_Firework_Bouquet_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/A_Firework_Bouquet_%28Unsplash%29.jpg/500px-A_Firework_Bouquet_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Firework_Bouquet_(Unsplash).jpg",
+      "author": "Vernon Raineil Cenzon",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/bLpmMruu97Y"
     },
     "33": {
       "key": "seed/posts/post-33.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/2.jpg"
+      "thumb_key": "seed/posts/thumbs/post-33.jpg",
+      "kind": "photo",
+      "photo": 19,
+      "width": 1280,
+      "height": 854,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/A_bunch_of_grapes_on_a_vine.jpg/1280px-A_bunch_of_grapes_on_a_vine.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/A_bunch_of_grapes_on_a_vine.jpg/500px-A_bunch_of_grapes_on_a_vine.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_bunch_of_grapes_on_a_vine.jpg",
+      "author": "Ian Schneider",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/M9oIVROwp0o"
     },
     "34": {
       "key": "seed/posts/post-34.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/20.jpg"
+      "thumb_key": "seed/posts/thumbs/post-34.jpg",
+      "kind": "drawing",
+      "art": "scene-12",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "35": {
       "key": "seed/posts/post-35.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/21.jpg"
+      "thumb_key": "seed/posts/thumbs/post-35.jpg",
+      "kind": "photo",
+      "photo": 15,
+      "width": 1280,
+      "height": 1281,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/A_beach_in_Sydney%2C_Australia.jpg/1280px-A_beach_in_Sydney%2C_Australia.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/A_beach_in_Sydney%2C_Australia.jpg/500px-A_beach_in_Sydney%2C_Australia.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_beach_in_Sydney,_Australia.jpg",
+      "author": "Annie Spratt",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/03SU9tzAHvY"
     },
     "36": {
       "key": "seed/posts/post-36.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/22.jpg"
+      "thumb_key": "seed/posts/thumbs/post-36.jpg",
+      "kind": "drawing",
+      "art": "scene-13",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "37": {
       "key": "seed/posts/post-37.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/23.jpg"
+      "thumb_key": "seed/posts/thumbs/post-37.jpg",
+      "kind": "photo",
+      "photo": 24,
+      "width": 1280,
+      "height": 878,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/A_girl_and_her_chick_%28Unsplash%29.jpg/1280px-A_girl_and_her_chick_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/A_girl_and_her_chick_%28Unsplash%29.jpg/500px-A_girl_and_her_chick_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_girl_and_her_chick_(Unsplash).jpg",
+      "author": "Meg Kannan",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/QWdu5p6Jff0"
     },
     "38": {
       "key": "seed/posts/post-38.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/24.jpg"
+      "thumb_key": "seed/posts/thumbs/post-38.jpg",
+      "kind": "photo",
+      "photo": 20,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/A_freezing_morning_%28Unsplash%29.jpg/1280px-A_freezing_morning_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/A_freezing_morning_%28Unsplash%29.jpg/500px-A_freezing_morning_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_freezing_morning_(Unsplash).jpg",
+      "author": "Sean Pollock",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/DrK7XHlSD10"
     },
     "39": {
       "key": "seed/posts/post-39.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/25.jpg"
+      "thumb_key": "seed/posts/thumbs/post-39.jpg",
+      "kind": "drawing",
+      "art": "scene-14",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "40": {
       "key": "seed/posts/post-40.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/26.jpg"
+      "thumb_key": "seed/posts/thumbs/post-40.jpg",
+      "kind": "photo",
+      "photo": 28,
+      "width": 1280,
+      "height": 1024,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/A_Couple_in_Glow_%28Unsplash%29.jpg/1280px-A_Couple_in_Glow_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/A_Couple_in_Glow_%28Unsplash%29.jpg/500px-A_Couple_in_Glow_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_Couple_in_Glow_(Unsplash).jpg",
+      "author": "Adam Griffith",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/eDif4JGhYes"
     },
     "41": {
       "key": "seed/posts/post-41.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/27.jpg"
+      "thumb_key": "seed/posts/thumbs/post-41.jpg",
+      "kind": "drawing",
+      "art": "scene-15",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "42": {
       "key": "seed/posts/post-42.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/28.jpg"
+      "thumb_key": "seed/posts/thumbs/post-42.jpg",
+      "kind": "photo",
+      "photo": 23,
+      "width": 1280,
+      "height": 852,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/3rd_birthday_cake_%28Unsplash_10b8Lvvc-4g%29.jpg/1280px-3rd_birthday_cake_%28Unsplash_10b8Lvvc-4g%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/3rd_birthday_cake_%28Unsplash_10b8Lvvc-4g%29.jpg/500px-3rd_birthday_cake_%28Unsplash_10b8Lvvc-4g%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:3rd_birthday_cake_(Unsplash_10b8Lvvc-4g).jpg",
+      "author": "Annie Spratt",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/10b8Lvvc-4g"
     },
     "43": {
       "key": "seed/posts/post-43.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/29.jpg"
+      "thumb_key": "seed/posts/thumbs/post-43.jpg",
+      "kind": "drawing",
+      "art": "scene-16",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "44": {
       "key": "seed/posts/post-44.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/3.jpg"
+      "thumb_key": "seed/posts/thumbs/post-44.jpg",
+      "kind": "photo",
+      "photo": 27,
+      "width": 1280,
+      "height": 853,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/53rd_St_Sunrise_%28Unsplash%29.jpg/1280px-53rd_St_Sunrise_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/53rd_St_Sunrise_%28Unsplash%29.jpg/500px-53rd_St_Sunrise_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:53rd_St_Sunrise_(Unsplash).jpg",
+      "author": "Ben O'Bro",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/wpU4veNGnHg"
     },
     "45": {
       "key": "seed/posts/post-45.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/4.jpg"
+      "thumb_key": "seed/posts/thumbs/post-45.jpg",
+      "kind": "drawing",
+      "art": "scene-17",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "46": {
       "key": "seed/posts/post-46.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/5.jpg"
+      "thumb_key": "seed/posts/thumbs/post-46.jpg",
+      "kind": "photo",
+      "photo": 25,
+      "width": 1280,
+      "height": 854,
+      "source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/A_house_in_winter_fog_%28Unsplash%29.jpg/1280px-A_house_in_winter_fog_%28Unsplash%29.jpg",
+      "thumb_source": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/A_house_in_winter_fog_%28Unsplash%29.jpg/500px-A_house_in_winter_fog_%28Unsplash%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:A_house_in_winter_fog_(Unsplash).jpg",
+      "author": "Lukas Neasi",
+      "license": "CC0 1.0 (public domain dedication)",
+      "original": "https://unsplash.com/photos/RqJZbJyoTyo"
     },
     "47": {
       "key": "seed/posts/post-47.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/6.jpg"
+      "thumb_key": "seed/posts/thumbs/post-47.jpg",
+      "kind": "drawing",
+      "art": "scene-18",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "48": {
       "key": "seed/posts/post-48.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/7.jpg"
+      "thumb_key": "seed/posts/thumbs/post-48.jpg",
+      "kind": "drawing",
+      "art": "scene-19",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "49": {
       "key": "seed/posts/post-49.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/8.jpg"
+      "thumb_key": "seed/posts/thumbs/post-49.jpg",
+      "kind": "drawing",
+      "art": "scene-20",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     },
     "50": {
       "key": "seed/posts/post-50.jpg",
-      "source": "https://capstone-strava-clone-aktiv.s3.us-west-2.amazonaws.com/Instagram+Seed+post+photos/9.jpg"
+      "thumb_key": "seed/posts/thumbs/post-50.jpg",
+      "kind": "drawing",
+      "art": "scene-02",
+      "width": 1080,
+      "height": 1080,
+      "credit": "Original illustration made with code (portfolio-infra seed-media/postpix/make_art.py)"
     }
   }
 }

@@ -10,6 +10,7 @@ from sqlalchemy import select
 from app.media import load_manifest
 from app.models import db, Post, User
 from app.seeds import _seed
+from app.seeds.seed_data import POSTS
 
 BASE = 'https://postpix.example.dev/media'
 
@@ -88,7 +89,15 @@ def test_manifest_covers_every_seed_image_under_seed_prefix():
     keys = [e['key'] for e in entries]
     assert all(k.startswith('seed/') for k in keys)
     assert len(set(keys)) == len(keys)
-    assert all(e['source'].startswith('https://') for e in entries)
+    assert all(e['thumb_key'].startswith('seed/posts/thumbs/') for e in manifest['posts'].values())
+    photos = [e for e in manifest['posts'].values() if e['kind'] == 'photo']
+    drawings = [e for e in manifest['posts'].values() if e['kind'] == 'drawing']
+    assert len(photos) == 30 and len(drawings) == 20
+    # Every photo is credited and can be shown locally from its public copy.
+    assert all(e['source'].startswith('https://upload.wikimedia.org/') and e['author'] and
+               e['license'].startswith('CC0') and e['page'].startswith('https://commons.wikimedia.org/')
+               for e in photos)
+    assert all(e['width'] > 0 and e['height'] > 0 for e in manifest['posts'].values())
 
 
 def test_seed_uses_media_base_url_when_set(app):
@@ -96,15 +105,24 @@ def test_seed_uses_media_base_url_when_set(app):
     _seed()
     demo = db.session.scalar(select(User).where(User.email == 'demo@aa.io'))
     assert demo.profile_picture == f'{BASE}/seed/avatars/user-01.jpg'
-    urls = db.session.scalars(select(Post.img_url)).all()
-    assert len(urls) == 50 and all(u.startswith(f'{BASE}/seed/posts/') for u in urls)
+    posts = db.session.scalars(select(Post)).all()
+    assert len(posts) == 50 and all(p.img_url.startswith(f'{BASE}/seed/posts/post-') for p in posts)
+    assert all(p.thumb_url.startswith(f'{BASE}/seed/posts/thumbs/') for p in posts)
+    assert all(p.img_width and p.img_height for p in posts)
 
 
 def test_seed_keeps_original_urls_locally(app):
     app.config['MEDIA_BASE_URL'] = ''
     _seed()
+    manifest = load_manifest()
     demo = db.session.scalar(select(User).where(User.email == 'demo@aa.io'))
-    assert demo.profile_picture == load_manifest()['avatars']['1']['source']
+    # Artwork lives only in the bucket; photos fall back to Wikimedia Commons.
+    assert demo.profile_picture == '/media/seed/avatars/user-01.jpg'
+    photo_n = next(n for n, e in manifest['posts'].items() if e['kind'] == 'photo')
+    caption = POSTS[int(photo_n)][1]
+    post = db.session.scalar(select(Post).where(Post.caption == caption))
+    assert post.img_url == manifest['posts'][photo_n]['source']
+    assert post.thumb_url == manifest['posts'][photo_n]['thumb_source']
 
 
 def test_new_user_gets_default_avatar_from_media_bucket(app):
